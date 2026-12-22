@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HKDSE F.5 English Language — Exam Revision & Training Hub</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#1e1b4b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Smooth custom scrollbar & 3D flip card utilities */
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .backface-hidden { backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    .fade-in { animation: fadeIn 0.28s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+  <!-- Top Navigation Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-md shrink-0">
+          <!-- Book SVG icon -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 leading-tight">
+            F.5 HKDSE English Exam Hub
+          </h1>
+          <p class="text-xs text-slate-500">Lingnan Dr. Chung Wing Kwong Memorial Secondary School • 2026–2027 Term 1</p>
+        </div>
+      </div>
+
+      <!-- Overall Progress Badge -->
+      <div class="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2">
+        <div class="text-right">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Vocab Mastered</div>
+          <div class="text-sm font-bold text-indigo-600"><span id="globalMasteredCount">0</span> / <span id="globalTotalCount">0</span></div>
+        </div>
+        <div class="w-24 bg-slate-200 rounded-full h-2.5 overflow-hidden">
+          <div id="globalProgressBar" class="bg-gradient-to-r from-indigo-500 to-emerald-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+        <button id="btnResetProgress" title="Reset saved progress" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Primary Paper Tabs -->
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 flex gap-1 overflow-x-auto pb-0 no-scrollbar" aria-label="Exam Papers">
+      <button data-tab="overview" class="nav-tab px-4 py-2.5 text-sm font-semibold border-b-2 transition whitespace-nowrap flex items-center gap-2 border-indigo-600 text-indigo-600">
+        <span>Overview & Guide</span>
+      </button>
+      <button data-tab="paper1" class="nav-tab px-4 py-2.5 text-sm font-semibold border-b-2 transition whitespace-nowrap flex items-center gap-2 border-transparent text-slate-600 hover:text-slate-900">
+        <span class="w-2 h-2 rounded-full bg-blue-500"></span>Paper 1: Reading
+      </button>
+      <button data-tab="paper2" class="nav-tab px-4 py-2.5 text-sm font-semibold border-b-2 transition whitespace-nowrap flex items-center gap-2 border-transparent text-slate-600 hover:text-slate-900">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>Paper 2: Writing
+      </button>
+      <button data-tab="paper3" class="nav-tab px-4 py-2.5 text-sm font-semibold border-b-2 transition whitespace-nowrap flex items-center gap-2 border-transparent text-slate-600 hover:text-slate-900">
+        <span class="w-2 h-2 rounded-full bg-amber-500"></span>Paper 3: Listening
+      </button>
+      <button data-tab="paper4" class="nav-tab px-4 py-2.5 text-sm font-semibold border-b-2 transition whitespace-nowrap flex items-center gap-2 border-transparent text-slate-600 hover:text-slate-900">
+        <span class="w-2 h-2 rounded-full bg-rose-500"></span>Paper 4: Speaking
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- Toast Notification Banner (No alert() used!) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 max-w-sm">
+      <span id="toastIcon">✅</span>
+      <span id="toastMsg">Message</span>
+    </div>
+
+    <!-- Custom Confirmation Modal (No confirm() used!) -->
+    <div id="confirmModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl fade-in">
+        <h3 class="text-lg font-bold text-slate-900">Reset All Progress?</h3>
+        <p class="text-sm text-slate-600 mt-2">This will clear your mastered vocabulary checkmarks and saved writing drafts from this browser.</p>
+        <div class="mt-5 flex justify-end gap-2">
+          <button id="cancelResetBtn" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">Cancel</button>
+          <button id="confirmResetBtn" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 transition">Yes, Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB: OVERVIEW ==================== -->
+    <section id="tab-overview" class="tab-panel fade-in space-y-6">
+      <!-- Hero Banner -->
+      <div class="bg-gradient-to-br from-indigo-900 via-indigo-800 to-violet-800 text-white rounded-3xl p-6 sm:p-10 shadow-xl relative overflow-hidden">
+        <div class="absolute -right-12 -top-12 w-64 h-64 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="relative z-10 max-w-3xl">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold tracking-wide uppercase mb-4">
+            🎯 4-Step Scaffolding Strategy + HKDSE Exam Training
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+            Ready to ace your First Term English Examination?
+          </h2>
+          <p class="mt-3 text-indigo-100 text-sm sm:text-base leading-relaxed">
+            This interactive study hub transforms your F.5 exam vocabulary lists into bite-sized, scaffolded revision steps—moving smoothly from <strong>Discover</strong> → <strong>Guided Match</strong> → <strong>Hinted Cloze</strong> → <strong>Independent Recall</strong>—followed by authentic HKDSE-style practice across all four papers.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <button onclick="switchTab('paper1')" class="px-5 py-2.5 rounded-xl bg-white text-indigo-900 font-bold text-sm hover:bg-indigo-50 transition shadow-sm">Start Paper 1 (Reading) →</button>
+            <button onclick="switchTab('paper4')" class="px-5 py-2.5 rounded-xl bg-indigo-600/80 border border-white/25 text-white font-semibold text-sm hover:bg-indigo-600 transition">Jump to Speaking Timer</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scaffolding Strategy Explainer -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h3 class="text-lg font-bold text-slate-900 mb-1">How the Scaffolding Strategy Works</h3>
+        <p class="text-sm text-slate-500 mb-5">Research shows students retain new vocabulary best when support is gradually removed.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-100">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-blue-600 mb-1">Step 1 • I Do</div>
+            <h4 class="font-bold text-slate-900">Discover &amp; Hook</h4>
+            <p class="text-xs text-slate-600 mt-1">Study part of speech, audio pronunciation, clear definition, example sentence, and a memory hook/collocation.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-100">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 mb-1">Step 2 • We Do</div>
+            <h4 class="font-bold text-slate-900">Guided Matching</h4>
+            <p class="text-xs text-slate-600 mt-1">Connect vocabulary terms to meanings with instant colour feedback and gentle hint prompts.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-100">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-600 mb-1">Step 3 • Together</div>
+            <h4 class="font-bold text-slate-900">Cloze with Scaffolds</h4>
+            <p class="text-xs text-slate-600 mt-1">Complete exam-style sentences using a word bank and optional first-letter or meaning clues.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-rose-50/70 border border-rose-100">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-rose-600 mb-1">Step 4 • You Do</div>
+            <h4 class="font-bold text-slate-900">Active Recall</h4>
+            <p class="text-xs text-slate-600 mt-1">Test yourself with 3D flip flashcards and mark words as “Mastered” to track exam readiness.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Paper Summary Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div onclick="switchTab('paper1')" class="cursor-pointer group bg-white rounded-2xl border border-slate-200 hover:border-blue-400 p-5 shadow-sm hover:shadow-md transition">
+          <div class="flex items-start justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full">Paper 1 • Reading</span>
+              <h4 class="text-lg font-bold text-slate-900 mt-2 group-hover:text-blue-600 transition">Part A (Text 1) &amp; Part B (Texts 2–3)</h4>
+              <p class="text-xs text-slate-500 mt-1">Idioms, descriptive verbs, cinema/innovation vocabulary + HKDSE MCQ, T/F/NG &amp; Summary Cloze.</p>
+            </div>
+            <span class="text-2xl">📖</span>
+          </div>
+        </div>
+
+        <div onclick="switchTab('paper2')" class="cursor-pointer group bg-white rounded-2xl border border-slate-200 hover:border-emerald-400 p-5 shadow-sm hover:shadow-md transition">
+          <div class="flex items-start justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">Paper 2 • Writing</span>
+              <h4 class="text-lg font-bold text-slate-900 mt-2 group-hover:text-emerald-600 transition">Part A (Application) &amp; Part B (Long Writing)</h4>
+              <p class="text-xs text-slate-500 mt-1">Interactive writing studio with live target-word checker, word counter, and scaffolded starters.</p>
+            </div>
+            <span class="text-2xl">✍️</span>
+          </div>
+        </div>
+
+        <div onclick="switchTab('paper3')" class="cursor-pointer group bg-white rounded-2xl border border-slate-200 hover:border-amber-400 p-5 shadow-sm hover:shadow-md transition">
+          <div class="flex items-start justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-600 bg-amber-50 px-2.5 py-1 rounded-full">Paper 3 • Listening</span>
+              <h4 class="text-lg font-bold text-slate-900 mt-2 group-hover:text-amber-600 transition">Spelling, Pronunciation &amp; Data File</h4>
+              <p class="text-xs text-slate-500 mt-1">Built-in speech audio dictation (including tricky numbers &amp; names) + Integrated Skills note completion.</p>
+            </div>
+            <span class="text-2xl">🎧</span>
+          </div>
+        </div>
+
+        <div onclick="switchTab('paper4')" class="cursor-pointer group bg-white rounded-2xl border border-slate-200 hover:border-rose-400 p-5 shadow-sm hover:shadow-md transition">
+          <div class="flex items-start justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-rose-600 bg-rose-50 px-2.5 py-1 rounded-full">Paper 4 • Speaking</span>
+              <h4 class="text-lg font-bold text-slate-900 mt-2 group-hover:text-rose-600 transition">Topics A–E Group Interaction &amp; IR</h4>
+              <p class="text-xs text-slate-500 mt-1">Feeding Communities, Homeschooling, Handwriting, Urban Farming &amp; Online Earning with timers.</p>
+            </div>
+            <span class="text-2xl">🗣️</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: PAPER 1 (READING) ==================== -->
+    <section id="tab-paper1" class="tab-panel hidden fade-in space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900">Paper 1: Reading Revision &amp; HKDSE Practice</h2>
+          <p class="text-sm text-slate-500">Part A: Text 1 (Narrative &amp; Idioms) &amp; Part B: Texts 2–3 (Innovation &amp; Cinema Culture)</p>
+        </div>
+        <!-- Sub-mode toggle -->
+        <div class="inline-flex bg-slate-200/80 p-1 rounded-xl self-start">
+          <button onclick="switchSubMode('paper1','revise')" id="p1-btn-revise" class="px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-indigo-600 shadow-sm transition">Scaffolded Revision</button>
+          <button onclick="switchSubMode('paper1','train')" id="p1-btn-train" class="px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition">HKDSE Training</button>
+        </div>
+      </div>
+
+      <!-- Paper 1 Revision Area (Injected dynamically by JS) -->
+      <div id="p1-mode-revise"></div>
+
+      <!-- Paper 1 HKDSE Training Area -->
+      <div id="p1-mode-train" class="hidden space-y-6">
+        <!-- Passage Switcher -->
+        <div class="flex flex-wrap gap-2" id="p1-passage-tabs"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Reading Passage -->
+          <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <span id="p1-passage-badge" class="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full">HKDSE Mock Passage • Text 1</span>
+              <span id="p1-passage-words" class="text-xs text-slate-400">~240 words</span>
+            </div>
+            <h3 id="p1-passage-title" class="text-xl font-bold text-slate-900"></h3>
+            <div id="p1-passage-body" class="text-sm leading-7 text-slate-700 space-y-3"></div>
+          </div>
+
+          <!-- Reading Exercises (Summary Cloze, Short & Long Questions) -->
+          <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-6">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h3 class="text-base font-bold text-slate-900">HKDSE Reading Exercises</h3>
+              <span id="p1-score-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Summary: 0 / 4</span>
+            </div>
+
+            <!-- Part 1: Fill in the Blanks -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Part A • Summary Fill-in-the-Blanks</h4>
+              </div>
+              <div id="p1-cloze-bank" class="flex flex-wrap gap-1.5 bg-indigo-50/70 p-2.5 rounded-xl border border-indigo-100"></div>
+              <div id="p1-cloze-text" class="text-sm leading-8 text-slate-700 bg-slate-50 p-4 rounded-xl border border-slate-200"></div>
+              <div class="flex items-center gap-3">
+                <button onclick="checkP1Cloze()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">Check Blanks</button>
+                <button onclick="resetP1Passage()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Reset Passage</button>
+              </div>
+            </div>
+
+            <!-- Part 2: Short Questions -->
+            <div class="space-y-3 border-t border-slate-100 pt-4">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">Part B • Short Questions</h4>
+              <div id="p1-short-qs" class="space-y-3"></div>
+            </div>
+
+            <!-- Part 3: Long Questions -->
+            <div class="space-y-3 border-t border-slate-100 pt-4">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-rose-600">Part C • Long Questions</h4>
+              <div id="p1-long-qs" class="space-y-3"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: PAPER 2 (WRITING) ==================== -->
+    <section id="tab-paper2" class="tab-panel hidden fade-in space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900">Paper 2: Writing Studio &amp; Vocab Trainer</h2>
+          <p class="text-sm text-slate-500">Part A: Guided Writing (Application, 200 words) • Part B: Long Writing (Proposal / Editor / Blog / News, 350+ words)</p>
+        </div>
+        <div class="inline-flex bg-slate-200/80 p-1 rounded-xl self-start">
+          <button onclick="switchSubMode('paper2','revise')" id="p2-btn-revise" class="px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-indigo-600 shadow-sm transition">Scaffolded Revision</button>
+          <button onclick="switchSubMode('paper2','train')" id="p2-btn-train" class="px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition">Writing Practice Studio</button>
+        </div>
+      </div>
+
+      <!-- Paper 2 Revision Area -->
+      <div id="p2-mode-revise"></div>
+
+      <!-- Paper 2 Training Studio -->
+      <div id="p2-mode-train" class="hidden space-y-5">
+        <!-- Task Switcher -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="selectWritingTask('partA')" id="wt-btn-partA" class="px-4 py-2 rounded-xl text-sm font-bold bg-emerald-600 text-white shadow-sm transition">Part A: Application (200 words)</button>
+          <button onclick="selectWritingTask('partB')" id="wt-btn-partB" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition">Part B: Long Writing (350+ words)</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Editor Side -->
+          <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+            <div id="writingPromptBox" class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm text-emerald-950"></div>
+
+            <!-- Scaffolded Sentence Starters -->
+            <div>
+              <button onclick="toggleElement('sentenceStarters')" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
+                <span>💡 Toggle Scaffolded Sentence Starters</span>
+              </button>
+              <div id="sentenceStarters" class="hidden mt-2 bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-700 space-y-2"></div>
+            </div>
+
+            <!-- Textarea -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="writingEditor" class="text-xs font-bold uppercase tracking-wider text-slate-500">Your Draft (Auto-saved)</label>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">
+                  Words: <span id="writingWordCount">0</span> / <span id="writingWordTarget">200</span>
+                </span>
+              </div>
+              <textarea id="writingEditor" rows="12" placeholder="Start writing your response here... Try clicking any target vocabulary chip on the right to insert it!" class="w-full rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 p-4 text-sm leading-relaxed text-slate-800 outline-none transition"></textarea>
+            </div>
+          </div>
+
+          <!-- Target Vocabulary Checklist -->
+          <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col">
+            <div class="flex items-center justify-between mb-1">
+              <h3 class="text-sm font-bold text-slate-900">Target Vocabulary Tracker</h3>
+              <span class="text-xs font-bold text-emerald-600"><span id="usedVocabCount">0</span> used</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-3">Words turn <span class="text-emerald-600 font-semibold">green</span> automatically as you use them. Tap a chip to insert it into your draft.</p>
+            <div id="writingVocabChips" class="flex flex-wrap gap-1.5 max-h-96 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+        <!-- Sentence-Building Fill-in-the-Blank Exercise -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">Sentence-Building Practice</span>
+              <h3 class="text-base font-bold text-slate-900 mt-1.5">Fill in the Blanks to Build Exam-Ready Sentences</h3>
+            </div>
+            <span id="p2ClozeScore" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 self-start">0 / 5 checked</span>
+          </div>
+          <div id="p2ClozeWordBank" class="flex flex-wrap gap-2 bg-indigo-50/70 p-3 rounded-xl border border-indigo-100"></div>
+          <div id="p2ClozeContainer" class="space-y-3 text-sm text-slate-800"></div>
+          <div class="flex items-center gap-3 pt-1">
+            <button onclick="checkP2Cloze()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition">Check Sentences</button>
+            <button onclick="renderP2Cloze(currentWritingTask)" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">Reset</button>
+          </div>
+        </div>
+
+        <!-- HKDSE Level 3 vs Level 5 Sample Comparison -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">Model Reference</span>
+              <h3 class="text-base font-bold text-slate-900 mt-1.5">Compare HKDSE Level 3 (Pass) vs. Level 5 Samples</h3>
+            </div>
+            <div class="inline-flex bg-slate-100 p-1 rounded-xl self-start">
+              <button id="sampleBtnL3" onclick="showWritingSample('l3')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-800 shadow-sm transition">Level 3 (Pass)</button>
+              <button id="sampleBtnL5" onclick="showWritingSample('l5')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Level 5 (High)</button>
+              <button id="sampleBtnBoth" onclick="showWritingSample('both')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Side-by-Side</button>
+            </div>
+          </div>
+          <div id="p2SamplesGrid" class="grid grid-cols-1 gap-4"></div>
+        </div>
+
+        <!-- Writing Format Reference Guide -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-violet-600 bg-violet-50 px-2.5 py-1 rounded-full">Format Reference</span>
+              <h3 class="text-base font-bold text-slate-900 mt-1.5">HKDSE Text-Type Format Guide</h3>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="p2FormatButtons"></div>
+          </div>
+          <div id="p2FormatContent" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: PAPER 3 (LISTENING) ==================== -->
+    <section id="tab-paper3" class="tab-panel hidden fade-in space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900">Paper 3: Listening &amp; Integrated Skills</h2>
+          <p class="text-sm text-slate-500">Part A (Community Orchard) &amp; Part B (Aerobic Dance / Fitness Event) • Audio Spelling &amp; Data File Practice</p>
+        </div>
+        <div class="inline-flex bg-slate-200/80 p-1 rounded-xl self-start">
+          <button onclick="switchSubMode('paper3','revise')" id="p3-btn-revise" class="px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-indigo-600 shadow-sm transition">Scaffolded Revision</button>
+          <button onclick="switchSubMode('paper3','train')" id="p3-btn-train" class="px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition">Audio Dictation &amp; Task</button>
+        </div>
+      </div>
+
+      <!-- Paper 3 Revision Area -->
+      <div id="p3-mode-revise"></div>
+
+      <!-- Paper 3 Training Area -->
+      <div id="p3-mode-train" class="hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Audio Dictation Trainer -->
+          <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-600 bg-amber-50 px-2.5 py-1 rounded-full">🎧 Live Audio Dictation</span>
+              <span class="text-xs text-slate-500">Uses browser voice synthesis</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Listen &amp; Type the Exact Spelling</h3>
+            <p class="text-xs text-slate-500">Includes tricky exam words, proper nouns (Melissa, Marcus, Melinda, Max), and large numbers.</p>
+
+            <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-5 text-center space-y-4">
+              <div class="text-xs font-semibold text-amber-800 uppercase tracking-wider">
+                Item <span id="dictIndex">1</span> of <span id="dictTotal">12</span> • Hint: <span id="dictCategory">Verb</span>
+              </div>
+              <div class="flex justify-center gap-3">
+                <button onclick="playDictation(1.0)" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-sm transition flex items-center gap-2">
+                  🔊 Play Normal
+                </button>
+                <button onclick="playDictation(0.72)" class="px-4 py-2.5 rounded-xl bg-white border border-amber-300 text-amber-800 hover:bg-amber-100 font-semibold text-sm transition">
+                  🐢 Slow
+                </button>
+              </div>
+              <div class="flex gap-2 max-w-sm mx-auto">
+                <input id="dictInput" type="text" placeholder="Type what you hear..." class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none" />
+                <button onclick="checkDictation()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition">Check</button>
+              </div>
+              <div id="dictFeedback" class="text-sm font-semibold min-h-[20px]"></div>
+              <div class="flex justify-center gap-2 pt-1">
+                <button onclick="nextDictation(-1)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-50">← Prev</button>
+                <button onclick="revealDictationHint()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-100 text-amber-800 hover:bg-amber-200">Show Hint</button>
+                <button onclick="nextDictation(1)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-50">Next →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Part B Integrated Note Completion -->
+          <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">Part B • Note Completion</span>
+            <h3 class="text-lg font-bold text-slate-900">Community Fitness Event Fact Sheet</h3>
+            <p class="text-xs text-slate-500">Fill in the missing exam vocabulary from the box below (HKDSE Data File style).</p>
+            <div class="bg-slate-100 rounded-xl p-3 text-xs font-semibold text-slate-700 flex flex-wrap gap-2">
+              <span class="px-2 py-1 bg-white rounded-md border border-slate-200">low-impact</span>
+              <span class="px-2 py-1 bg-white rounded-md border border-slate-200">refreshments</span>
+              <span class="px-2 py-1 bg-white rounded-md border border-slate-200">flexibility</span>
+              <span class="px-2 py-1 bg-white rounded-md border border-slate-200">partnership</span>
+              <span class="px-2 py-1 bg-white rounded-md border border-slate-200">socialize with</span>
+            </div>
+            <div class="text-sm leading-8 text-slate-700 space-y-2 bg-slate-50 p-4 rounded-xl border border-slate-200">
+              <p>• Organised in (1) <input data-ans="partnership" class="p3-blank border-b-2 border-indigo-400 bg-transparent px-1 w-28 text-center font-semibold focus:outline-none" /> with local community centres.</p>
+              <p>• Features a gentle, (2) <input data-ans="low-impact" class="p3-blank border-b-2 border-indigo-400 bg-transparent px-1 w-28 text-center font-semibold focus:outline-none" /> aerobic dance workout safe for seniors’ joints.</p>
+              <p>• Helps improve muscle strength and overall (3) <input data-ans="flexibility" class="p3-blank border-b-2 border-indigo-400 bg-transparent px-1 w-28 text-center font-semibold focus:outline-none" />.</p>
+              <p>• Great chance to (4) <input data-ans="socialize with" class="p3-blank border-b-2 border-indigo-400 bg-transparent px-1 w-32 text-center font-semibold focus:outline-none" /> neighbours across different age groups.</p>
+              <p>• Free light (5) <input data-ans="refreshments" class="p3-blank border-b-2 border-indigo-400 bg-transparent px-1 w-28 text-center font-semibold focus:outline-none" /> will be served after the session.</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <button onclick="checkP3Blanks()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition">Check Notes</button>
+              <span id="p3BlanksResult" class="text-sm font-bold text-slate-700"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: PAPER 4 (SPEAKING) ==================== -->
+    <section id="tab-paper4" class="tab-panel hidden fade-in space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900">Paper 4: Speaking Revision &amp; Exam Simulator</h2>
+          <p class="text-sm text-slate-500">Topics A–E: Feeding Communities • Homeschooling • Handwriting • Urban Farming • Earning Money Online</p>
+        </div>
+        <div class="inline-flex bg-slate-200/80 p-1 rounded-xl self-start">
+          <button onclick="switchSubMode('paper4','revise')" id="p4-btn-revise" class="px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-indigo-600 shadow-sm transition">Scaffolded Revision</button>
+          <button onclick="switchSubMode('paper4','train')" id="p4-btn-train" class="px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition">Group Discussion Simulator</button>
+        </div>
+      </div>
+
+      <!-- Paper 4 Revision Area -->
+      <div id="p4-mode-revise"></div>
+
+      <!-- Paper 4 Training Simulator -->
+      <div id="p4-mode-train" class="hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Topic Prompt & Idea Builder -->
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+            <div class="flex flex-wrap gap-2" id="speakingTopicButtons"></div>
+            <div class="bg-rose-50 border border-rose-200 rounded-2xl p-5 space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-rose-600" id="spPromptLabel">Topic A • HKDSE Group Interaction</div>
+              <p class="text-base font-bold text-slate-900 leading-snug" id="spPromptText"></p>
+              <div class="text-xs text-slate-600 space-y-1">
+                <p class="font-semibold text-slate-800">Guiding Points to Discuss:</p>
+                <ul class="list-disc pl-5 space-y-1" id="spPromptPoints"></ul>
+              </div>
+            </div>
+
+            <!-- PEEL / Scaffolded Phrases -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Scaffolded HKDSE Response Frames (PEEL)</h4>
+              <div class="text-xs text-slate-700 space-y-1.5 leading-relaxed">
+                <p><strong>Point:</strong> “I strongly believe that <span class="text-indigo-600 font-semibold">[topic idea]</span> is essential because...”</p>
+                <p><strong>Evidence / Example:</strong> “For instance, in Hong Kong we often see...”</p>
+                <p><strong>Elaboration:</strong> “This not only helps <span class="text-indigo-600 font-semibold">[group]</span>, but also leads to...”</p>
+                <p><strong>Turn-taking / Link:</strong> “Building on what you just said about..., what do you think regarding...?”</p>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Power Vocabulary to Weave In</h4>
+              <div id="spVocabChips" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+
+          <!-- Speaking Timer -->
+          <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col items-center justify-center text-center space-y-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">HKDSE Speaking Timer</span>
+            <div class="flex gap-2">
+              <button onclick="setTimer(60, '1 Min • Individual Response')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">1m IR</button>
+              <button onclick="setTimer(120, '2 Min • Quick Prep')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">2m Prep</button>
+              <button onclick="setTimer(480, '8 Min • Group Interaction')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">8m GI</button>
+            </div>
+            <div id="timerModeLabel" class="text-xs font-bold text-indigo-600">1 Min • Individual Response</div>
+            <div class="w-48 h-48 rounded-full border-8 border-indigo-100 flex items-center justify-center shadow-inner bg-slate-50">
+              <span id="timerDisplay" class="text-5xl font-extrabold tracking-tight text-slate-900 tabular-nums">01:00</span>
+            </div>
+            <div class="flex gap-3">
+              <button id="timerToggleBtn" onclick="toggleTimer()" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition">Start</button>
+              <button onclick="resetTimer()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">Reset</button>
+            </div>
+            <p class="text-xs text-slate-400 max-w-xs">Tip: Aim to use at least <strong>3 target words</strong> naturally during your 1-minute response!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 mt-8">
+    F.5 HKDSE English Language Interactive Revision Hub • Crafted with Scaffolding Pedagogy
+  </footer>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. GLOBAL STATE, UTILITIES & PROGRESS
+    // ---------------------------------------------------------
+    const masteredIds = new Set(JSON.parse(localStorage.getItem('hkdse_mastered') || '[]'));
+
+    function showToast(msg, icon = '✅') {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      document.getElementById('toastIcon').textContent = icon;
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function toggleElement(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function speakText(text, rate = 0.95) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Speech synthesis is not supported in this browser.', '⚠️');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB';
+      u.rate = rate;
+      window.speechSynthesis.speak(u);
+    }
+
+    // ---------------------------------------------------------
+    // 2. VOCABULARY DATA (WITH TRADITIONAL CHINESE)
+    // ---------------------------------------------------------
+    const vocabData = {
+      paper1: [
+        { id: 'p1_1', word: 'a flair for', pos: 'n. phr.', zh: '對……有天賦', def: 'a natural ability or talent for doing something well', ex: 'Clara has a flair for spotting rare antiques.', hook: 'Think of someone doing something with effortless style ("flair").' },
+        { id: 'p1_2', word: 'bejewelled', pos: 'adj.', zh: '鑲滿寶石的', def: 'decorated with jewels or gemstones', ex: 'The necklace was displayed inside a bejewelled box.', hook: 'be- + jewel + -led.' },
+        { id: 'p1_3', word: 'blow a gasket', pos: 'idiom', zh: '勃然大怒；發火', def: 'to become extremely angry suddenly', ex: 'The seller nearly blew a gasket when accused of forgery.', hook: 'Picture an engine overheating and blowing a seal.' },
+        { id: 'p1_4', word: 'call it quits', pos: 'idiom', zh: '放棄；就此罷休', def: 'to stop doing something or give up', ex: 'Local cinephiles refused to call it quits.', hook: 'Call the game "quit".' },
+        { id: 'p1_5', word: 'cautionary tale', pos: 'n. phr.', zh: '警示故事', def: 'a story that gives a warning about potential danger', ex: 'The scandal became a cautionary tale for young collectors.', hook: 'Caution = warning.' },
+        { id: 'p1_6', word: 'colossal', pos: 'adj.', zh: '巨大的；龐大的', def: 'extremely large or serious', ex: 'They avoided a colossal scandal.', hook: 'Like the Colossus giant statue.' },
+        { id: 'p1_7', word: 'concealed', pos: 'v. / adj.', zh: '隱藏的；掩蓋', def: 'kept hidden from view', ex: 'Flaws were concealed beneath fresh varnish.', hook: 'con- + ceal (seal away).' },
+        { id: 'p1_8', word: 'confided in', pos: 'phr. v.', zh: '向……吐露心事', def: 'shared a secret or personal problem with someone trusted', ex: 'Clara confided in her senior curator.', hook: 'Confide shares the root "fid" (trust), like confident.' },
+        { id: 'p1_9', word: 'counterfeit', pos: 'adj.', zh: '偽造的；假冒的', def: 'made in exact imitation of something valuable to deceive', ex: 'The signature looked counterfeit.', hook: 'Counter (against) + feit (make).' },
+        { id: 'p1_10', word: 'defiantly', pos: 'adv.', zh: '反抗地；傲然地', def: 'in a way that boldly resists authority or criticism', ex: 'The founders remained defiantly optimistic.', hook: 'Defy = boldly resist.' },
+        { id: 'p1_11', word: 'make amends', pos: 'v. phr.', zh: '作出補償；彌補', def: 'to do something good to compensate for a mistake', ex: 'He agreed to make amends by refunding the fee.', hook: 'Amend = fix/improve.' },
+        { id: 'p1_12', word: 'mishap', pos: 'n.', zh: '小意外；小事故', def: 'an unlucky accident or minor setback', ex: 'A minor projector mishap delayed the show.', hook: 'mis- (bad) + hap (luck).' },
+        { id: 'p1_13', word: 'momentous', pos: 'adj.', zh: '重大的；關鍵的', def: 'of great importance or significance', ex: 'Opening night was a momentous occasion.', hook: 'A moment you will always remember.' },
+        { id: 'p1_14', word: 'perplexed', pos: 'adj.', zh: '困惑的；不知所措的', def: 'completely baffled or puzzled', ex: 'The curator appeared perplexed at first.', hook: 'Complex things make you perplexed.' },
+        { id: 'p1_15', word: 'relic', pos: 'n.', zh: '遺物；陳跡', def: 'an object surviving from an earlier time', ex: 'The old cinema stood as a faded relic.', hook: 'Relics remain from the past.' },
+        { id: 'p1_16', word: 'scoffed', pos: 'v.', zh: '嘲笑；嗤之以鼻', def: 'spoke in a scornfully derisive or mocking way', ex: 'Critics initially scoffed at the plan.', hook: 'Scoff sounds like a mocking cough.' },
+        { id: 'p1_17', word: 'unscathed', pos: 'adj.', zh: '安然無恙的；未受傷害的', def: 'without suffering any injury, damage, or harm', ex: 'The auction house escaped completely unscathed.', hook: 'un- (not) + scathed (harmed).' },
+        { id: 'p1_18', word: 'accessibility', pos: 'n.', zh: '無障礙設施；易於到達', def: 'the quality of being easy to reach or use by everyone', ex: 'The rooftop park improved accessibility for seniors.', hook: 'Access + ability.' },
+        { id: 'p1_19', word: 'amenities', pos: 'n.', zh: '便利設施', def: 'desirable or useful features or facilities of a place', ex: 'Malls rarely offer outdoor amenities.', hook: 'Things that make life pleasant.' },
+        { id: 'p1_20', word: 'catalyst', pos: 'n.', zh: '催化劑；促成因素', def: 'a person or thing that precipitates an event or change', ex: 'The cinema became a catalyst for local arts.', hook: 'From chemistry: speeds up a reaction.' },
+        { id: 'p1_21', word: 'cinephiles', pos: 'n.', zh: '電影愛好者；影迷', def: 'people who are fond of the cinema and films', ex: 'Local cinephiles saved the historic theatre.', hook: 'Cine- (cinema) + -phile (lover).' },
+        { id: 'p1_22', word: 'commercial viability', pos: 'n. phr.', zh: '商業可行性', def: 'the ability of a business to succeed financially', ex: 'Analysts doubted its commercial viability.', hook: 'Viable = able to survive/work.' },
+        { id: 'p1_23', word: 'communal', pos: 'adj.', zh: '共用的；社區的', def: 'shared by all members of a community', ex: 'It is a communal hub for workshops.', hook: 'Same root as "community".' },
+        { id: 'p1_24', word: 'immerse', pos: 'v.', zh: '沉浸於；專注於', def: 'involve oneself deeply in a particular activity', ex: 'Audiences could immerse themselves in classic films.', hook: 'Dip completely underwater in an experience.' },
+        { id: 'p1_25', word: 'leveraging', pos: 'v.', zh: '善用；發揮', def: 'using something to maximum advantage', ex: 'They succeeded by leveraging community spirit.', hook: 'Using a lever to lift something heavy.' },
+        { id: 'p1_26', word: 'pass muster', pos: 'idiom', zh: '符合標準；過關', def: 'to be accepted as satisfactory', ex: 'Critics doubted the small park would pass muster.', hook: 'Pass the inspection line.' },
+        { id: 'p1_27', word: 'revitalize', pos: 'v.', zh: '使重現生機；活化', def: 'imbue something with new life and vitality', ex: 'They launched a plan to revitalize the venue.', hook: 're- (again) + vital (life).' }
+      ],
+      paper2: [
+        { id: 'p2_1', word: 'non-profit', pos: 'adj.', zh: '非牟利的', def: 'not intended to make a financial profit', ex: 'We partnered with a non-profit foundation.', hook: 'Not for profit.' },
+        { id: 'p2_2', word: 'enthusiasm', pos: 'n.', zh: '熱情；熱忱', def: 'intense and eager enjoyment or interest', ex: 'She applied with great enthusiasm.', hook: 'Being full of energy for a cause.' },
+        { id: 'p2_3', word: 'initiative', pos: 'n.', zh: '倡議；新計劃', def: 'a new plan or action intended to solve a problem', ex: 'The school launched a green initiative.', hook: 'Taking the initial (first) step.' },
+        { id: 'p2_4', word: 'sedentary', pos: 'adj.', zh: '久坐不動的', def: 'tending to spend much time seated and inactive', ex: 'Many teens lead sedentary lifestyles.', hook: 'Sounds like "sitting".' },
+        { id: 'p2_5', word: 'inclusive', pos: 'adj.', zh: '共融的；包容的', def: 'aiming to include everyone regardless of ability', ex: 'We designed an inclusive sports day.', hook: 'Include everyone.' },
+        { id: 'p2_6', word: 'holistic', pos: 'adj.', zh: '全人的；全面的', def: 'characterised by the treatment of the whole person', ex: 'The camp promotes holistic development.', hook: 'Sounds like "whole".' },
+        { id: 'p2_7', word: 'foster', pos: 'v.', zh: '培養；促進', def: 'encourage the development of something', ex: 'Relay races foster teamwork and friendship.', hook: 'Help something grow carefully.' },
+        { id: 'p2_8', word: 'empower', pos: 'v.', zh: '賦予能力；激勵', def: 'give someone the authority or confidence to do something', ex: 'The programme empowers young leaders.', hook: 'em- + power.' },
+        { id: 'p2_9', word: 'burnout', pos: 'n.', zh: '倦怠；身心俱疲', def: 'physical or mental collapse caused by overwork or stress', ex: 'Heavy workloads cause student burnout.', hook: 'A candle burning completely out.' },
+        { id: 'p2_10', word: 'nutritious', pos: 'adj.', zh: '有營養的', def: 'efficient as food; nourishing', ex: 'Canteens should serve nutritious meals.', hook: 'Rich in nutrients.' },
+        { id: 'p2_11', word: 'wholesome', pos: 'adj.', zh: '有益健康的', def: 'conducive to good health and physical well-being', ex: 'Students need wholesome lunch options.', hook: 'Whole + some = pure and healthy.' },
+        { id: 'p2_12', word: 'counterproductive', pos: 'adj.', zh: '適得其反的', def: 'having the opposite of the desired effect', ex: 'Studying all night is counterproductive.', hook: 'Counter (against) + productive.' },
+        { id: 'p2_13', word: 'autonomy', pos: 'n.', zh: '自主權', def: 'the right or condition of self-government or independence', ex: 'Hybrid work gives staff greater autonomy.', hook: 'Auto (self) + nomy (law).' },
+        { id: 'p2_14', word: 'well-rounded', pos: 'adj.', zh: '全面發展的', def: 'having a personality that is fully developed in all aspects', ex: 'Clubs help students become well-rounded.', hook: 'No missing corners on the circle.' },
+        { id: 'p2_15', word: 'resilience', pos: 'n.', zh: '抗逆力；韌性', def: 'the capacity to recover quickly from difficulties', ex: 'Sports help teenagers build resilience.', hook: 'Bouncing back like a rubber band.' }
+      ],
+      paper3: [
+        { id: 'p3_1', word: 'neighbours', pos: 'n.', zh: '鄰居（英式拼法）', def: 'people living near or next door', ex: 'We invited our neighbours to the orchard.', hook: 'HKDSE prefers British "-our".' },
+        { id: 'p3_2', word: 'charities', pos: 'n.', zh: '慈善機構（複數）', def: 'organisations set up to help those in need', ex: 'Local charities donated fruit trees.', hook: 'charity -> drop y, add -ies.' },
+        { id: 'p3_3', word: 'fertilizers', pos: 'n.', zh: '肥料（複數）', def: 'substances added to soil to increase growth', ex: 'Avoid using too many chemical fertilizers.', hook: 'fertile + -izer + -s.' },
+        { id: 'p3_4', word: 'species', pos: 'n.', zh: '物種（單複數同形）', def: 'a group of living organisms', ex: 'Three native species grow here.', hook: 'Always ends with "-s".' },
+        { id: 'p3_5', word: 'orchard', pos: 'n.', zh: '果園', def: 'a piece of land planted with fruit trees', ex: 'The community built a small orchard.', hook: 'Or-chard grows OR-anges.' },
+        { id: 'p3_6', word: 'partnership', pos: 'n.', zh: '合作關係', def: 'the state of being a partner with another group', ex: 'Organised in partnership with the centre.', hook: 'partner + -ship.' },
+        { id: 'p3_7', word: 'low-impact', pos: 'adj.', zh: '低衝擊的', def: 'putting little stress on joints during exercise', ex: 'Aerobic dance is a low-impact workout.', hook: 'Hyphenated adjective.' },
+        { id: 'p3_8', word: 'flexibility', pos: 'n.', zh: '柔軟度；靈活性', def: 'the quality of bending easily without breaking', ex: 'Stretching improves muscle flexibility.', hook: 'flex + -ibility.' },
+        { id: 'p3_9', word: 'refreshments', pos: 'n.', zh: '茶點；飲品小食', def: 'light food and drink served at an event', ex: 'Light refreshments will be provided.', hook: 'Something to "refresh" you.' },
+        { id: 'p3_10', word: 'socialize with', pos: 'phr. v.', zh: '與……社交', def: 'participate in social activities with others', ex: 'A great chance to socialize with seniors.', hook: 'Always followed by "with".' }
+      ],
+      paper4: [
+        { id: 'p4_1', word: 'food insecurity', pos: 'n. phr.', zh: '糧食不安全／短缺', def: 'the state of being without reliable access to sufficient food', ex: 'Food banks help tackle food insecurity.', hook: 'Not secure about the next meal.' },
+        { id: 'p4_2', word: 'alleviate hunger', pos: 'v. phr.', zh: '紓緩飢餓', def: 'make hunger less severe', ex: 'Food rescue helps alleviate hunger.', hook: 'Alleviate = make lighter/easier.' },
+        { id: 'p4_3', word: 'stigma', pos: 'n.', zh: '污名；標籤效應', def: 'a mark of disgrace associated with a circumstance', ex: 'We should reduce the stigma of asking for help.', hook: 'Unfair social label.' },
+        { id: 'p4_4', word: 'tailored curriculum', pos: 'n. phr.', zh: '度身訂造的課程', def: 'a study plan customised to a student’s needs', ex: 'Homeschooling allows a tailored curriculum.', hook: 'Fitted like a tailor-made suit.' },
+        { id: 'p4_5', word: 'holistic development', pos: 'n. phr.', zh: '全人發展', def: 'growth of intellectual, emotional, and social skills', ex: 'Schools aim for holistic development.', hook: 'Developing the "whole" child.' },
+        { id: 'p4_6', word: 'cognitive development', pos: 'n. phr.', zh: '認知發展', def: 'growth in thinking, learning, and understanding', ex: 'Handwriting supports cognitive development.', hook: 'Cognition = brain thinking.' },
+        { id: 'p4_7', word: 'obsolete', pos: 'adj.', zh: '過時的；淘汰的', def: 'no longer produced or used; out of date', ex: 'Is cursive writing becoming obsolete?', hook: 'Old and unused.' },
+        { id: 'p4_8', word: 'carbon footprint', pos: 'n. phr.', zh: '碳足跡', def: 'total greenhouse gases emitted by an activity', ex: 'Urban farming reduces our carbon footprint.', hook: 'The mark left on the climate.' },
+        { id: 'p4_9', word: 'community cohesion', pos: 'n. phr.', zh: '社區凝聚力', def: 'the sense of solidarity among community members', ex: 'Rooftop gardens boost community cohesion.', hook: 'Cohesion = sticking together.' },
+        { id: 'p4_10', word: 'financial literacy', pos: 'n. phr.', zh: '理財素養', def: 'ability to understand and manage personal finances', ex: 'Teens need strong financial literacy.', hook: 'Being "literate" with money.' }
+      ]
+    };
+
+    function getAllVocab() {
+      return Object.values(vocabData).flat();
+    }
+
+    function updateGlobalProgress() {
+      const all = getAllVocab();
+      const total = all.length;
+      const done = all.filter(v => masteredIds.has(v.id)).length;
+      const elDone = document.getElementById('globalMasteredCount');
+      const elTotal = document.getElementById('globalTotalCount');
+      const bar = document.getElementById('globalProgressBar');
+      if (elDone) elDone.textContent = done;
+      if (elTotal) elTotal.textContent = total;
+      if (bar) bar.style.width = total ? `${Math.round((done / total) * 100)}%` : '0%';
+    }
+
+    function toggleMastered(id, paperKey) {
+      if (masteredIds.has(id)) {
+        masteredIds.delete(id);
+      } else {
+        masteredIds.add(id);
+      }
+      localStorage.setItem('hkdse_mastered', JSON.stringify([...masteredIds]));
+      updateGlobalProgress();
+      renderRevisionModule(paperKey);
+    }
+
+    // ---------------------------------------------------------
+    // 3. TAB & SUB-MODE NAVIGATION
+    // ---------------------------------------------------------
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.classList.toggle('border-indigo-600', active);
+        btn.classList.toggle('text-indigo-600', active);
+        btn.classList.toggle('border-transparent', !active);
+        btn.classList.toggle('text-slate-600', !active);
+      });
+
+      if (vocabData[tabId]) renderRevisionModule(tabId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    function switchSubMode(paperKey, mode) {
+      const prefix = paperKey.replace('paper', 'p');
+      const revBox = document.getElementById(`${prefix}-mode-revise`);
+      const trnBox = document.getElementById(`${prefix}-mode-train`);
+      const revBtn = document.getElementById(`${prefix}-btn-revise`);
+      const trnBtn = document.getElementById(`${prefix}-btn-train`);
+
+      if (revBox && trnBox) {
+        revBox.classList.toggle('hidden', mode !== 'revise');
+        trnBox.classList.toggle('hidden', mode !== 'train');
+      }
+      if (revBtn && trnBtn) {
+        revBtn.className = mode === 'revise'
+          ? 'px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-indigo-600 shadow-sm transition'
+          : 'px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition';
+        trnBtn.className = mode === 'train'
+          ? 'px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-indigo-600 shadow-sm transition'
+          : 'px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition';
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 4. SCAFFOLDED REVISION MODULE (STEPS 1–4)
+    // ---------------------------------------------------------
+    const revStepState = { paper1: 'discover', paper2: 'discover', paper3: 'discover', paper4: 'discover' };
+
+    function setRevStep(paperKey, step) {
+      revStepState[paperKey] = step;
+      renderRevisionModule(paperKey);
+    }
+
+    function renderRevisionModule(paperKey) {
+      const prefix = paperKey.replace('paper', 'p');
+      const container = document.getElementById(`${prefix}-mode-revise`);
+      if (!container) return;
+
+      const list = vocabData[paperKey] || [];
+      const step = revStepState[paperKey] || 'discover';
+      const steps = [
+        { k: 'discover', label: '1. Discover (I Do)' },
+        { k: 'match', label: '2. Guided Match (We Do)' },
+        { k: 'cloze', label: '3. Hinted Cloze (Together)' },
+        { k: 'flashcard', label: '4. 3D Flashcards (You Do)' }
+      ];
+
+      let bodyHtml = '';
+      if (step === 'discover') {
+        bodyHtml = `
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${list.map(v => {
+              const mastered = masteredIds.has(v.id);
+              return `
+                <div class="bg-white rounded-2xl border ${mastered ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-200'} p-4 shadow-sm flex flex-col gap-2.5">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <h4 class="text-base font-extrabold text-slate-900">${v.word}</h4>
+                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${v.pos}</span>
+                      </div>
+                      <span class="inline-block mt-1 text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800">${v.zh}</span>
+                    </div>
+                    <button onclick="speakText('${v.word.replace(/'/g, "\\'")}')" title="Listen" class="p-2 rounded-xl bg-indigo-50 text-indigo-600 hover:bg-indigo-100 transition shrink-0">🔊</button>
+                  </div>
+                  <p class="text-xs text-slate-700 leading-relaxed">${v.def}</p>
+                  <p class="text-xs italic text-slate-500 bg-slate-50 rounded-lg p-2 border border-slate-100">“${v.ex}”</p>
+                  <div class="flex items-center justify-between pt-1 mt-auto">
+                    <span class="text-[11px] text-amber-700 font-medium">💡 ${v.hook}</span>
+                    <button onclick="toggleMastered('${v.id}','${paperKey}')" class="text-xs font-bold px-2.5 py-1 rounded-lg transition shrink-0 ${mastered ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-emerald-50 hover:text-emerald-700'}">
+                      ${mastered ? '✓ Mastered' : 'Mark'}
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (step === 'match') {
+        const subset = list.slice(0, 5);
+        const defs = [...subset].sort((a, b) => a.zh.localeCompare(b.zh));
+        bodyHtml = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <p class="text-sm text-slate-600">Select the matching Traditional Chinese meaning for each word:</p>
+            <div class="space-y-3">
+              ${subset.map(v => `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+                  <span class="font-bold text-slate-900 text-sm">${v.word} <span class="text-xs font-normal text-slate-500">(${v.pos})</span></span>
+                  <select onchange="if(this.value==='${v.id}'){this.classList.add('border-emerald-500','bg-emerald-50','text-emerald-800');this.classList.remove('border-rose-500','bg-rose-50');showToast('Correct match!','✅');}else if(this.value){this.classList.add('border-rose-500','bg-rose-50');showToast('Try again!','💡');}" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold outline-none">
+                    <option value="">-- Choose meaning --</option>
+                    ${defs.map(d => `<option value="${d.id}">${d.zh}</option>`).join('')}
+                  </select>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (step === 'cloze') {
+        const subset = list.slice(0, 5);
+        bodyHtml = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <p class="text-sm text-slate-600">Type the target word using the first-letter and Chinese meaning hint:</p>
+            <div class="space-y-3">
+              ${subset.map(v => {
+                const sentence = v.ex.replace(new RegExp(v.word.split(' ')[0], 'i'), '_____');
+                return `
+                  <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                    <div class="text-xs text-slate-500 font-semibold">Hint: ${v.zh} • Starts with “${v.word.slice(0, 2)}...”</div>
+                    <p class="text-sm text-slate-800">${sentence}</p>
+                    <div class="flex gap-2">
+                      <input type="text" placeholder="Type word..." class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold w-48 focus:border-indigo-500 outline-none" data-expected="${v.word.toLowerCase()}" />
+                      <button onclick="const i=this.previousElementSibling; if(i.value.trim().toLowerCase()===i.dataset.expected){i.classList.add('border-emerald-500','bg-emerald-50');showToast('Spot on!','🎉');}else{showToast('Answer: '+i.dataset.expected,'💡');}" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold">Check</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        bodyHtml = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${list.slice(0, 9).map(v => `
+              <div onclick="this.querySelector('.transform-style-3d').classList.toggle('rotate-y-180')" class="perspective-1000 h-44 cursor-pointer">
+                <div class="transform-style-3d relative w-full h-full">
+                  <div class="backface-hidden absolute inset-0 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col items-center justify-center text-center">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-500 mb-1">${v.pos}</span>
+                    <h4 class="text-xl font-extrabold text-slate-900">${v.word}</h4>
+                    <span class="text-[11px] text-slate-400 mt-3">Tap to flip</span>
+                  </div>
+                  <div class="backface-hidden rotate-y-180 absolute inset-0 bg-indigo-900 text-white rounded-2xl shadow-md p-5 flex flex-col items-center justify-center text-center">
+                    <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/25 text-emerald-200 mb-2">${v.zh}</span>
+                    <p class="text-xs leading-relaxed text-indigo-100">${v.def}</p>
+                    <span class="text-[11px] text-indigo-300 mt-2">Tap to flip back</span>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex flex-wrap gap-2">
+            ${steps.map(s => `
+              <button onclick="setRevStep('${paperKey}','${s.k}')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${s.k === step ? 'bg-indigo-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'}">
+                ${s.label}
+              </button>
+            `).join('')}
+          </div>
+          ${bodyHtml}
+        </div>
+      `;
+    }
+
+    // ---------------------------------------------------------
+    // 5. PAPER 1: HKDSE READING PASSAGES & EXERCISES
+    // ---------------------------------------------------------
+    const p1Passages = [
+      {
+        id: 't1',
+        tab: 'Text 1: Starlight Cinema',
+        badge: 'HKDSE Mock Passage • Text 1',
+        words: '~240 words',
+        title: 'Revitalizing the Old Starlight Cinema',
+        paragraphs: [
+          '<strong>[1]</strong> For decades, the Starlight Cinema stood as a faded <mark class="bg-blue-100 text-blue-900 px-1 rounded">relic</mark> in the heart of Kowloon. When a property developer threatened to dismantle it for a luxury mall, local <mark class="bg-blue-100 text-blue-900 px-1 rounded">cinephiles</mark> refused to <mark class="bg-blue-100 text-blue-900 px-1 rounded">call it quits</mark>. Instead, they launched a bold initiative to <mark class="bg-blue-100 text-blue-900 px-1 rounded">revitalize</mark> the venue.',
+          '<strong>[2]</strong> Critics initially <mark class="bg-blue-100 text-blue-900 px-1 rounded">scoffed</mark> at the project, questioning its <mark class="bg-blue-100 text-blue-900 px-1 rounded">commercial viability</mark>. “No independent theatre can compete with streaming giants,” one analyst declared. Yet the founders remained <mark class="bg-blue-100 text-blue-900 px-1 rounded">defiantly</mark> optimistic. Drawing on <mark class="bg-blue-100 text-blue-900 px-1 rounded">bleeding edge</mark> audio-visual technology, they designed a <mark class="bg-blue-100 text-blue-900 px-1 rounded">multisensory</mark> screening room where audiences could truly <mark class="bg-blue-100 text-blue-900 px-1 rounded">immerse</mark> themselves in classic films.',
+          '<strong>[3]</strong> Opening night was a <mark class="bg-blue-100 text-blue-900 px-1 rounded">momentous</mark> occasion. Even before the doors opened, eager visitors queued around the block, proving the cinema could give multiplex chains <mark class="bg-blue-100 text-blue-900 px-1 rounded">a run for their money</mark>. Although a minor projector <mark class="bg-blue-100 text-blue-900 px-1 rounded">mishap</mark> caused a brief delay, the empathetic team handled it smoothly and avoided any irreparable damage to their reputation.',
+          '<strong>[4]</strong> Today, the Starlight is more than a movie house. It is a <mark class="bg-blue-100 text-blue-900 px-1 rounded">communal</mark> hub where film buffs <mark class="bg-blue-100 text-blue-900 px-1 rounded">convene</mark> for talks, workshops, and curated indie festivals—a true <mark class="bg-blue-100 text-blue-900 px-1 rounded">catalyst</mark> for local arts.'
+        ],
+        clozeBank: ['revitalize', 'scoffed', 'mishap', 'catalyst'],
+        clozeTemplate: 'When developers planned to tear down an old cinema, local film lovers worked to (1) {0} it. Although critics (2) {1} at their plan, the opening night succeeded despite a brief projector (3) {2}. Today, the venue acts as a cultural (4) {3} for the neighbourhood.',
+        shortQs: [
+          {
+            q: '1. According to paragraph 1, what phrase shows the local cinephiles refused to give up?',
+            model: '“call it quits”'
+          },
+          {
+            q: '2. Why did critics doubt the Starlight Cinema project at first (paragraph 2)?',
+            model: 'They questioned its commercial viability and believed no independent theatre could compete with streaming giants.'
+          }
+        ],
+        longQs: [
+          {
+            q: '1. Explain how the founders managed to turn the Starlight Cinema into a success despite the critics’ doubts and opening-night problem.',
+            model: 'They remained defiantly optimistic and used bleeding edge audio-visual technology to create a multisensory screening room where audiences could immerse themselves in films. When a minor projector mishap occurred, the empathetic team handled it smoothly, protecting their reputation and building a communal hub for local arts.'
+          }
+        ]
+      },
+      {
+        id: 't2',
+        tab: 'Text 2: The Forged Painting',
+        badge: 'HKDSE Mock Passage • Text 2',
+        words: '~225 words',
+        title: 'A Cautionary Tale from the Art Auction',
+        paragraphs: [
+          '<strong>[1]</strong> Auctioneer Clara Chan had always had <mark class="bg-blue-100 text-blue-900 px-1 rounded">a flair for</mark> spotting rare antiques. When a collector offered a <mark class="bg-blue-100 text-blue-900 px-1 rounded">bejewelled</mark> frame holding what seemed to be a lost masterpiece, Clara was initially excited. However, upon closer inspection, she noticed the signature looked <mark class="bg-blue-100 text-blue-900 px-1 rounded">counterfeit</mark>.',
+          '<strong>[2]</strong> Determined not to let a <mark class="bg-blue-100 text-blue-900 px-1 rounded">colossal</mark> scandal ruin the auction house, Clara <mark class="bg-blue-100 text-blue-900 px-1 rounded">confided in</mark> her senior curator. The curator appeared <mark class="bg-blue-100 text-blue-900 px-1 rounded">perplexed</mark> at first, as the previous owner had promised the piece was genuine. Soon, they realised hidden brushwork details had been carefully <mark class="bg-blue-100 text-blue-900 px-1 rounded">concealed</mark> beneath fresh varnish.',
+          '<strong>[3]</strong> When confronted, the seller nearly <mark class="bg-blue-100 text-blue-900 px-1 rounded">blew a gasket</mark>, insisting the accusation was absurd. Still, faced with laboratory proof, he finally agreed to withdraw the item and <mark class="bg-blue-100 text-blue-900 px-1 rounded">make amends</mark> by reimbursing the inspection fees. Thanks to Clara’s careful eye, the auction house escaped the incident completely <mark class="bg-blue-100 text-blue-900 px-1 rounded">unscathed</mark>—a <mark class="bg-blue-100 text-blue-900 px-1 rounded">cautionary tale</mark> for young collectors everywhere.'
+        ],
+        clozeBank: ['counterfeit', 'confided in', 'concealed', 'unscathed'],
+        clozeTemplate: 'During an art auction, Clara discovered a signature looked (1) {0}. She quietly (2) {1} her senior curator, and they found hidden brushwork (3) {2} under fresh varnish. Fortunately, the auction house walked away from the scandal (4) {3}.',
+        shortQs: [
+          {
+            q: '1. What special ability did Clara Chan possess (paragraph 1)?',
+            model: 'She had a flair for spotting rare antiques.'
+          },
+          {
+            q: '2. How did the seller initially react when he was confronted about the painting?',
+            model: 'He nearly blew a gasket (became very angry) and claimed the accusation was absurd.'
+          }
+        ],
+        longQs: [
+          {
+            q: '1. Why does the writer call this incident “a cautionary tale for young collectors everywhere”?',
+            model: 'Because even a convincing antique in a bejewelled frame can turn out to be counterfeit with flaws concealed under varnish. Careful inspection and professional verification are essential to avoid a colossal scandal or financial loss.'
+          }
+        ]
+      },
+      {
+        id: 't3',
+        tab: 'Text 3: Green Rooftop Hub',
+        badge: 'HKDSE Mock Passage • Text 3',
+        words: '~215 words',
+        title: 'From Grey Concrete to Lush Oasis',
+        paragraphs: [
+          '<strong>[1]</strong> In a crowded district known for narrow streets, the opening of the Harbourview Eco-Deck was a welcome surprise. Architects transformed an unused concrete rooftop into a <mark class="bg-blue-100 text-blue-900 px-1 rounded">lush</mark> communal park with <mark class="bg-blue-100 text-blue-900 px-1 rounded">modular</mark> planters, shady benches, and improved <mark class="bg-blue-100 text-blue-900 px-1 rounded">accessibility</mark> for elderly residents.',
+          '<strong>[2]</strong> Unlike standard malls that offer few outdoor <mark class="bg-blue-100 text-blue-900 px-1 rounded">amenities</mark>, the eco-deck brings an <mark class="bg-blue-100 text-blue-900 px-1 rounded">assortment</mark> of experiences together. Visitors can join weekend gardening <mark class="bg-blue-100 text-blue-900 px-1 rounded">initiatives</mark> or simply relax instead of <mark class="bg-blue-100 text-blue-900 px-1 rounded">passively</mark> scrolling on their phones at home.',
+          '<strong>[3]</strong> Project leader Ken Lam believes the park’s secret lies in <mark class="bg-blue-100 text-blue-900 px-1 rounded">leveraging</mark> community spirit. “Every detail is <mark class="bg-blue-100 text-blue-900 px-1 rounded">in sync with</mark> what neighbours actually need,” he explained. Although some critics thought the small space would never <mark class="bg-blue-100 text-blue-900 px-1 rounded">pass muster</mark>, the deck quickly became a beloved landmark—and extra <mark class="bg-blue-100 text-blue-900 px-1 rounded">perks</mark> like free herbal tea workshops keep residents coming back.'
+        ],
+        clozeBank: ['accessibility', 'amenities', 'leveraging', 'pass muster'],
+        clozeTemplate: 'The Harbourview Eco-Deck turned a concrete roof into a green park with better (1) {0} for seniors. It offers more outdoor (2) {1} than typical malls. By (3) {2} community spirit, the project proved critics wrong who doubted it would (4) {3}.',
+        shortQs: [
+          {
+            q: '1. Mention TWO features installed on the Harbourview Eco-Deck (paragraph 1).',
+            model: 'Any two of: modular planters, shady benches, or improved accessibility for elderly residents.'
+          },
+          {
+            q: '2. Give one example of the extra “perks” mentioned in paragraph 3.',
+            model: 'Free herbal tea workshops.'
+          }
+        ],
+        longQs: [
+          {
+            q: '1. In what ways does the Harbourview Eco-Deck encourage a healthier, more active lifestyle compared to typical urban living?',
+            model: 'It replaces passive phone scrolling at home with hands-on gardening initiatives, offers a lush communal space with outdoor amenities in a crowded district, and creates a welcoming landmark tailored to residents’ needs with free workshops.'
+          }
+        ]
+      }
+    ];
+
+    let currentP1Index = 0;
+
+    function renderP1Passage(index = currentP1Index) {
+      currentP1Index = index;
+      const p = p1Passages[index];
+
+      // Render passage selector tabs
+      document.getElementById('p1-passage-tabs').innerHTML = p1Passages.map((item, i) => `
+        <button onclick="renderP1Passage(${i})" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${i === index ? 'bg-blue-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'}">
+          ${item.tab}
+        </button>
+      `).join('');
+
+      document.getElementById('p1-passage-badge').textContent = p.badge;
+      document.getElementById('p1-passage-words').textContent = p.words;
+      document.getElementById('p1-passage-title').textContent = p.title;
+      document.getElementById('p1-passage-body').innerHTML = p.paragraphs.map(par => `<p>${par}</p>`).join('');
+      document.getElementById('p1-score-badge').textContent = `Summary: 0 / ${p.clozeBank.length}`;
+
+      // Word bank
+      document.getElementById('p1-cloze-bank').innerHTML = p.clozeBank
+        .map(w => `<span class="px-2.5 py-1 bg-white rounded-lg border border-indigo-200 text-xs font-bold text-indigo-900">${w}</span>`)
+        .join('');
+
+      // Summary cloze inputs
+      let clozeHtml = p.clozeTemplate;
+      p.clozeBank.forEach((ans, i) => {
+        clozeHtml = clozeHtml.replace(
+          `{${i}}`,
+          `<input data-p1-ans="${ans.toLowerCase()}" class="p1-cloze-input border-b-2 border-indigo-500 bg-white px-2 py-0.5 rounded-t text-xs sm:text-sm font-bold text-indigo-900 w-32 text-center focus:outline-none focus:bg-indigo-50" placeholder="word..." />`
+        );
+      });
+      document.getElementById('p1-cloze-text').innerHTML = clozeHtml;
+
+      // Short questions
+      document.getElementById('p1-short-qs').innerHTML = p.shortQs.map((sq, i) => `
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <p class="text-sm font-semibold text-slate-800">${sq.q}</p>
+          <input type="text" placeholder="Write your short answer here..." class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none" />
+          <div>
+            <button onclick="this.nextElementSibling.classList.toggle('hidden')" class="text-[11px] font-bold text-emerald-700 hover:underline">💡 Show Suggested Answer</button>
+            <p class="hidden mt-1.5 text-xs text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-lg p-2.5"><strong>Suggested Answer:</strong> ${sq.model}</p>
+          </div>
+        </div>
+      `).join('');
+
+      // Long questions
+      document.getElementById('p1-long-qs').innerHTML = p.longQs.map((lq, i) => `
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <p class="text-sm font-semibold text-slate-800">${lq.q}</p>
+          <textarea rows="3" placeholder="Write a complete answer in your own words..." class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none"></textarea>
+          <div>
+            <button onclick="this.nextElementSibling.classList.toggle('hidden')" class="text-[11px] font-bold text-rose-700 hover:underline">💡 Show Model Answer</button>
+            <p class="hidden mt-1.5 text-xs text-rose-900 bg-rose-50 border border-rose-200 rounded-lg p-2.5 leading-relaxed"><strong>Model Answer:</strong> ${lq.model}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function checkP1Cloze() {
+      const inputs = document.querySelectorAll('.p1-cloze-input');
+      let score = 0;
+      inputs.forEach(inp => {
+        const expected = inp.dataset.p1Ans.trim().toLowerCase();
+        const actual = inp.value.trim().toLowerCase();
+        inp.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-800', 'border-rose-500', 'bg-rose-50', 'text-rose-800');
+        if (actual === expected) {
+          score++;
+          inp.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-800');
+        } else {
+          inp.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-800');
+        }
+      });
+      document.getElementById('p1-score-badge').textContent = `Summary: ${score} / ${inputs.length}`;
+      showToast(`Summary Cloze score: ${score}/${inputs.length}`, score === inputs.length ? '🏆' : '📝');
+    }
+
+    function resetP1Passage() {
+      renderP1Passage(currentP1Index);
+    }
+
+    // ---------------------------------------------------------
+    // 6. PAPER 2: WRITING STUDIO
+    // ---------------------------------------------------------
+    const writingTasks = {
+      partA: {
+        target: 200,
+        prompt: `<strong>Part A — Guided Writing (Application, ~200 words):</strong><br/>You are applying to host an inclusive youth fitness day at your school’s multipurpose hall in partnership with a non-profit foundation. Write a short application explaining your mission, venue facilities, equipment needed, and how the event empowers students.`,
+        starters: [
+          '• <em>Opening:</em> I am writing to express my strong enthusiasm for applying to host the community-based youth fitness initiative at our school.',
+          '• <em>Rationale:</em> With many teenagers leading increasingly sedentary lifestyles, our mission is to foster holistic well-being and teamwork.',
+          '• <em>Facilities &amp; Safety:</em> Our spacious multipurpose hall features excellent ventilation, non-slip flooring, and a stocked first-aid kit.'
+        ],
+        vocab: ['non-profit', 'enthusiasm', 'initiative', 'mission', 'advocate', 'well-being', 'foster', 'empower', 'sedentary', 'multipurpose hall', 'spacious', 'ventilation', 'inclusive', 'holistic', 'obstacle course', 'relay race', 'cooperative', 'agility', 'coordination', 'first-aid kit']
+      },
+      partB: {
+        target: 350,
+        prompt: `<strong>Part B — Long Writing (at least 350 words):</strong><br/>Choose ONE HKDSE text type (Letter of Proposal / Letter to the Editor / Blog Post / News Article). Write about improving either <em>student healthy diets &amp; burnout prevention</em> OR <em>hybrid work-life balance in Hong Kong</em>.`,
+        starters: [
+          '• <em>Proposal Hook:</em> Faced with growing concerns over burnout and unhealthy dietary habits, it is high time we launched a practical, long-term initiative.',
+          '• <em>Body Paragraph:</em> Not only would offering nutritious, wholesome canteen options enhance students’ concentration and energy levels, it would also promote long-term health.',
+          '• <em>Conclusion:</em> Only through sustained collaboration can we broaden horizons and build a healthier, more resilient community.'
+        ],
+        vocab: ['compulsory', 'extracurricular', 'well-rounded', 'time management', 'burnout', 'balanced diet', 'nutritious', 'processed food', 'dietary habits', 'work-life balance', 'hybrid model', 'remote work', 'autonomy', 'wholesome', 'concentration', 'resilience', 'counterproductive', 'broaden horizons', 'productivity', 'holistic development']
+      }
+    };
+
+    let currentWritingTask = 'partA';
+    let currentSampleView = 'l3';
+    let currentFormatKey = 'email';
+
+    const p2FormatsData = {
+      email: {
+        label: 'Formal Email / Application',
+        badge: 'Part A • Application',
+        template: `To: info@youthfitness.org.hk\nFrom: chriswong@school.edu.hk\nDate: 17 December 2026\nSubject: Application to Host the Youth Fitness Day\n\nDear Sir / Madam,\n\n[Paragraph 1 — Opening]\nState clearly why you are writing and your role.\n\n[Paragraph 2 — Rationale & Mission]\nExplain why your school needs this event (e.g., sedentary lifestyles).\n\n[Paragraph 3 — Venue, Facilities & Safety]\nDescribe the multipurpose hall, equipment, and inclusive plan.\n\n[Paragraph 4 — Polite Closing]\nThank the reader and express hope for a reply.\n\nYours faithfully,\nChris Wong\nPresident, Student Sports Council`,
+        tips: [
+          'Always include a clear, formal Subject line (no full stop needed).',
+          'Use "Dear Sir / Madam," → "Yours faithfully," when you do not know the recipient’s name.',
+          'Use "Dear Mr / Ms Chan," → "Yours sincerely," if a name is given.',
+          'Keep tone polite, concise, and professional—avoid contractions like "don’t" or "can’t".'
+        ]
+      },
+      proposal: {
+        label: 'Letter of Proposal',
+        badge: 'Part B • Text Type 1',
+        template: `Dear Principal,\n\nProposal: [Clear & Engaging Title]\n\nIntroduction\nBriefly state the current problem and the purpose of your proposal.\n\n[Subheading 1 — Main Suggestion]\nDescribe your first idea, how it works, and its benefits.\n\n[Subheading 2 — Second Suggestion]\nDescribe your second idea with practical examples.\n\nConclusion\nSummarise the expected impact and urge the reader to take action.\n\nYours sincerely,\n[Your Name]`,
+        tips: [
+          'Use bold or underlined subheadings for each section to make it easy to scan.',
+          'Keep the register formal, objective, and persuasive.',
+          'Pair every problem with a realistic, actionable solution.'
+        ]
+      },
+      editor: {
+        label: 'Letter to the Editor',
+        badge: 'Part B • Text Type 2',
+        template: `Dear Editor,\n\n[Paragraph 1 — Hook & Stance]\nRefer to a recent issue/news report and state your viewpoint clearly.\n\n[Paragraph 2 — Argument 1 + Evidence]\nPresent your strongest point with a Hong Kong example.\n\n[Paragraph 3 — Argument 2 / Counter-argument]\nAcknowledge the opposite view briefly, then refute it politely.\n\n[Paragraph 4 — Call to Action]\nSuggest what the government, schools, or citizens should do.\n\nYours faithfully,\n[Your Name / A Concerned Student]`,
+        tips: [
+          'Always start with "Dear Editor," and end with "Yours faithfully,".',
+          'Do NOT include your address in modern HKDSE exam scripts unless instructed.',
+          'Use strong persuasive language and rhetorical questions sparingly for effect.'
+        ]
+      },
+      blog: {
+        label: 'Blog Post',
+        badge: 'Part B • Text Type 3',
+        template: `[Catchy Title — e.g., Are You Really Eating Well?]\nPosted by [Your Name] • 17 December 2026\n\n[Intro — Friendly Hook]\nStart with a question or relatable student experience to greet readers.\n\n[Body — Subheadings or Tips]\nBreak ideas into short, engaging paragraphs with personal reflections.\n\n[Outro — Interactive Ending]\nInvite readers to leave a comment or share their own tips below!`,
+        tips: [
+          'Use a semi-formal, conversational tone ("you", "we", occasional contractions are fine).',
+          'Short paragraphs and catchy subheadings make online reading effortless.',
+          'End with a friendly call-to-comment to fit the blog genre.'
+        ]
+      },
+      news: {
+        label: 'News Article',
+        badge: 'Part B • Text Type 4',
+        template: `[Short, Factual Headline — Present Tense]\nBy [Your Name]\n\n[Lead Paragraph — 5W1H]\nSummarise Who, What, Where, When, Why, and How in 1–2 sentences.\n\n[Body Paragraphs — Details & Quotes]\nAdd background facts and include direct quotes from interviewees.\n\n[Conclusion — Next Steps]\nMention what will happen next or future plans.`,
+        tips: [
+          'Stay neutral, objective, and factual—do not use "I think".',
+          'Include 1–2 realistic quotes (e.g., “This event changed my routine,” said a participant).',
+          'Put the most important facts first (inverted pyramid structure).'
+        ]
+      }
+    };
+
+    function renderWritingFormat(key = currentFormatKey) {
+      currentFormatKey = key;
+      const btnBox = document.getElementById('p2FormatButtons');
+      const contentBox = document.getElementById('p2FormatContent');
+      if (!btnBox || !contentBox) return;
+
+      btnBox.innerHTML = Object.entries(p2FormatsData).map(([k, f]) => `
+        <button onclick="renderWritingFormat('${k}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${k === key ? 'bg-violet-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+          ${f.label}
+        </button>
+      `).join('');
+
+      const item = p2FormatsData[key];
+      contentBox.innerHTML = `
+        <div class="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-violet-700">${item.label} Layout</span>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-800">${item.badge}</span>
+          </div>
+          <pre class="bg-white border border-slate-200 rounded-xl p-4 text-xs sm:text-sm font-sans leading-relaxed text-slate-800 whitespace-pre-wrap">${item.template}</pre>
+        </div>
+        <div class="lg:col-span-5 bg-violet-50/70 border border-violet-200 rounded-2xl p-4 sm:p-5 space-y-3">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-violet-800">Key Format Rules &amp; HKDSE Tips</h4>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-700 list-disc pl-5">
+            ${item.tips.map(t => `<li>${t}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    const p2ClozeData = {
+      partA: [
+        { text: 'I am applying to partner with your ___ sports foundation to host a youth fitness day.', ans: 'non-profit' },
+        { text: 'With many teenagers leading increasingly ___ lifestyles, this event encourages regular exercise.', ans: 'sedentary' },
+        { text: 'Our spacious ___ is equipped with good ventilation and non-slip flooring.', ans: 'multipurpose hall' },
+        { text: 'The ___ relay race welcomes participants of all abilities and backgrounds.', ans: 'inclusive' },
+        { text: 'Fun obstacle courses will help ___ teamwork, agility, and mutual support.', ans: 'foster' }
+      ],
+      partB: [
+        { text: 'Heavy academic workloads without rest often lead to student ___.', ans: 'burnout' },
+        { text: 'School canteens should replace junk food with affordable, ___ meals.', ans: 'nutritious' },
+        { text: 'Forcing overly long study hours without breaks can be ___.', ans: 'counterproductive' },
+        { text: 'Hybrid working models give staff greater ___ and help achieve a better work-life balance.', ans: 'autonomy' },
+        { text: 'Extracurricular activities help students develop into ___ individuals.', ans: 'well-rounded' }
+      ]
+    };
+
+    const p2SamplesData = {
+      partA: {
+        l3: {
+          title: 'Level 3 (Pass) — Clear & Relevant',
+          badge: 'bg-amber-100 text-amber-800',
+          comment: 'Teacher Note: Uses the correct email/application format and includes key ideas, though vocabulary and sentence structures are relatively simple.',
+          body: `Subject: Application to Host the Youth Fitness Day\n\nDear Sir / Madam,\n\nI am writing to apply to host a youth fitness day at our school with your non-profit group. Many students today sit too much and do not exercise enough, so we want to help them become healthier.\n\nWe have a big multipurpose hall with good air and safe floors. We also have a first-aid kit ready. During the event, we will hold a relay race and an obstacle course using hula hoops and beanbags. This will help students build teamwork and friendship.\n\nThank you for your time. I look forward to your reply.\n\nYours faithfully,\nChris Wong`
+        },
+        l5: {
+          title: 'Level 5 (High) — Persuasive & Idiomatic',
+          badge: 'bg-emerald-100 text-emerald-800',
+          comment: 'Teacher Note: Formal, confident tone with precise exam vocabulary (sedentary, holistic, empower, inclusive, foster) and varied sentence structures.',
+          body: `Subject: Application to Host the Community-Based Youth Fitness Day\n\nDear Sir / Madam,\n\nI am writing on behalf of our Student Sports Council to express strong enthusiasm for hosting your upcoming youth fitness initiative. With many teenagers leading increasingly sedentary lifestyles, our mission is to advocate holistic well-being and empower students through interactive, inclusive activities.\n\nOur spacious multipurpose hall features excellent ventilation, non-slip flooring, and ample storage space, supported by a fully stocked first-aid kit and PA system. To foster teamwork, agility, and sportsmanship, we plan to organise a cooperative relay race and an adaptable obstacle course equipped with agility cones, foam mats, and skipping ropes.\n\nWe would be honoured to collaborate with your non-profit foundation to make this thrilling event a reality. Thank you for your kind consideration, and I look forward to hearing from you soon.\n\nYours faithfully,\nChris Wong\nPresident, Student Sports Council`
+        }
+      },
+      partB: {
+        l3: {
+          title: 'Level 3 (Pass) — Organized & Relevant',
+          badge: 'bg-amber-100 text-amber-800',
+          comment: 'Teacher Note: Addresses the proposal format and gives sensible suggestions with clear paragraphs. Some ideas could be elaborated with more precise collocations.',
+          body: `Proposal: Improving Students’ Diet and Reducing Stress\n\nIntroduction\nThe purpose of this proposal is to suggest ways to improve students’ health and reduce stress at our school.\n\nHealthy Canteen Food\nFirst, the school should stop selling too much junk food and high-sugar drinks. Instead, the canteen should offer more balanced and nutritious meals, such as vegetarian options and fresh fruit. This will give students better energy levels and help them concentrate in class.\n\nReducing Burnout\nSecond, many students have a heavy workload and feel very tired. Teachers should coordinate deadlines so that students do not have too many tests in the same week. Schools can also promote extracurricular activities to help students relax.\n\nConclusion\nIn short, eating well and managing stress are both important. I hope the school will consider these simple ideas to help students stay healthy.`
+        },
+        l5: {
+          title: 'Level 5 (High) — Analytical & Polished',
+          badge: 'bg-emerald-100 text-emerald-800',
+          comment: 'Teacher Note: Authentic proposal tone, cohesive topic sentences, strong cause-and-effect reasoning, and accurate use of target vocabulary (counterproductive, burnout, wholesome, well-rounded, resilience).',
+          body: `Proposal: Promoting Nutritious Habits and Burnout Prevention\n\nIntroduction\nFaced with rising concerns over unhealthy dietary habits and mounting academic pressure, this proposal outlines two practical initiatives designed to foster holistic development and safeguard students’ long-term health.\n\nRevamping Canteen Catering\nCurrently, processed snacks high in sugar and sodium dominate the canteen menu, leaving students sluggish during afternoon lessons. I recommend partnering with local suppliers to introduce wholesome, nutritious alternatives alongside affordable vegetarian options. Not only would balanced portion sizes sustain energy levels and sharpen classroom concentration, but they would also instil lifelong healthy eating habits.\n\nMitigating Academic Burnout\nEqually urgent is addressing the issue of student burnout. Assigning excessive homework without coordinating test schedules is ultimately counterproductive, undermining both mental well-being and productivity. By adopting a more balanced assessment calendar and encouraging participation in extracurricular clubs, the school can nurture resilience, time management, and a stronger sense of belonging.\n\nConclusion\nInvesting in nutritious catering and proactive burnout prevention will empower students to become truly well-rounded individuals. I strongly urge the school administration to implement these initiatives in the coming term.`
+        }
+      }
+    };
+
+    function renderP2Cloze(key) {
+      const items = p2ClozeData[key];
+      const bank = document.getElementById('p2ClozeWordBank');
+      const box = document.getElementById('p2ClozeContainer');
+      const scoreBadge = document.getElementById('p2ClozeScore');
+      if (!bank || !box) return;
+
+      scoreBadge.textContent = `0 / ${items.length} checked`;
+      bank.innerHTML = items
+        .map(i => `<span class="px-2.5 py-1 bg-white rounded-lg border border-indigo-200 text-xs font-bold text-indigo-900">${i.ans}</span>`)
+        .join('');
+
+      box.innerHTML = items.map((item, idx) => `
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 leading-7">
+          <strong>${idx + 1}.</strong> ${item.text.replace('___', `<input data-p2-ans="${item.ans.toLowerCase()}" class="p2-cloze-input border-b-2 border-indigo-500 bg-white px-2 py-0.5 rounded-t text-sm font-bold text-indigo-900 w-40 text-center focus:outline-none focus:bg-indigo-50" placeholder="fill in..." />`)}
+        </div>
+      `).join('');
+    }
+
+    function checkP2Cloze() {
+      const inputs = document.querySelectorAll('.p2-cloze-input');
+      let correct = 0;
+      inputs.forEach(inp => {
+        const expected = inp.dataset.p2Ans.trim().toLowerCase();
+        const actual = inp.value.trim().toLowerCase();
+        inp.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-800', 'border-rose-500', 'bg-rose-50', 'text-rose-800');
+        if (actual === expected) {
+          correct++;
+          inp.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-800');
+        } else {
+          inp.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-800');
+        }
+      });
+      document.getElementById('p2ClozeScore').textContent = `${correct} / ${inputs.length} correct`;
+      showToast(`Sentence builder score: ${correct}/${inputs.length}`, correct === inputs.length ? '🎉' : '✍️');
+    }
+
+    function showWritingSample(view) {
+      currentSampleView = view;
+      const btns = {
+        l3: document.getElementById('sampleBtnL3'),
+        l5: document.getElementById('sampleBtnL5'),
+        both: document.getElementById('sampleBtnBoth')
+      };
+      Object.entries(btns).forEach(([k, btn]) => {
+        if (!btn) return;
+        btn.className = k === view
+          ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-600 shadow-sm transition'
+          : 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+      });
+
+      const grid = document.getElementById('p2SamplesGrid');
+      const taskSamples = p2SamplesData[currentWritingTask];
+      if (!grid || !taskSamples) return;
+
+      grid.className = view === 'both' ? 'grid grid-cols-1 lg:grid-cols-2 gap-4' : 'grid grid-cols-1 gap-4';
+
+      const renderCard = (s) => `
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold px-2.5 py-1 rounded-full ${s.badge}">${s.title}</span>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-4 text-sm leading-relaxed text-slate-700 whitespace-pre-line">${s.body}</div>
+          <div class="text-xs text-slate-600 bg-indigo-50/60 border border-indigo-100 rounded-xl px-3.5 py-2.5">
+            ${s.comment}
+          </div>
+        </div>
+      `;
+
+      if (view === 'l3') grid.innerHTML = renderCard(taskSamples.l3);
+      else if (view === 'l5') grid.innerHTML = renderCard(taskSamples.l5);
+      else grid.innerHTML = renderCard(taskSamples.l3) + renderCard(taskSamples.l5);
+    }
+
+    function selectWritingTask(key) {
+      currentWritingTask = key;
+      const t = writingTasks[key];
+      document.getElementById('wt-btn-partA').className = key === 'partA'
+        ? 'px-4 py-2 rounded-xl text-sm font-bold bg-emerald-600 text-white shadow-sm transition'
+        : 'px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition';
+      document.getElementById('wt-btn-partB').className = key === 'partB'
+        ? 'px-4 py-2 rounded-xl text-sm font-bold bg-emerald-600 text-white shadow-sm transition'
+        : 'px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition';
+
+      document.getElementById('writingPromptBox').innerHTML = t.prompt;
+      document.getElementById('sentenceStarters').innerHTML = t.starters.map(s => `<p>${s}</p>`).join('');
+      document.getElementById('writingWordTarget').textContent = t.target;
+
+      const editor = document.getElementById('writingEditor');
+      editor.value = localStorage.getItem(`hkdse_draft_${key}`) || '';
+      updateWritingMetrics();
+      renderP2Cloze(key);
+      showWritingSample(currentSampleView);
+      renderWritingFormat(key === 'partA' ? 'email' : 'proposal');
+    }
+
+    function updateWritingMetrics() {
+      const editor = document.getElementById('writingEditor');
+      const text = editor.value;
+      localStorage.setItem(`hkdse_draft_${currentWritingTask}`, text);
+      const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      document.getElementById('writingWordCount').textContent = words;
+
+      const lower = text.toLowerCase();
+      const vocab = writingTasks[currentWritingTask].vocab;
+      let used = 0;
+      document.getElementById('writingVocabChips').innerHTML = vocab.map(w => {
+        const isUsed = lower.includes(w.toLowerCase());
+        if (isUsed) used++;
+        return `<button onclick="insertVocabWord('${w.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${isUsed ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50'}">${isUsed ? '✓ ' : ''}${w}</button>`;
+      }).join('');
+      document.getElementById('usedVocabCount').textContent = used;
+    }
+
+    function insertVocabWord(word) {
+      const ed = document.getElementById('writingEditor');
+      const start = ed.selectionStart;
+      const end = ed.selectionEnd;
+      const before = ed.value.substring(0, start);
+      const after = ed.value.substring(end);
+      const spacer = before.length && !before.endsWith(' ') ? ' ' : '';
+      ed.value = before + spacer + word + ' ' + after;
+      ed.focus();
+      updateWritingMetrics();
+    }
+
+    document.getElementById('writingEditor').addEventListener('input', updateWritingMetrics);
+
+    // ---------------------------------------------------------
+    // 7. PAPER 3: AUDIO DICTATION & NOTE COMPLETION
+    // ---------------------------------------------------------
+    const dictItems = [
+      { word: 'neighbours', cat: 'Noun (British spelling)' },
+      { word: 'charities', cat: 'Plural Noun' },
+      { word: 'fertilizers', cat: 'Plural Noun' },
+      { word: 'species', cat: 'Noun (same singular/plural)' },
+      { word: 'orchard', cat: 'Noun' },
+      { word: 'a hundred and ten thousand', cat: 'Large Number' },
+      { word: 'two hundred and thirty thousand', cat: 'Large Number' },
+      { word: 'Melissa', cat: 'Proper Noun (Name)' },
+      { word: 'Marcus', cat: 'Proper Noun (Name)' },
+      { word: 'Melinda', cat: 'Proper Noun (Name)' },
+      { word: 'congratulatory', cat: 'Adjective' },
+      { word: 'refreshments', cat: 'Plural Noun' }
+    ];
+    let dictIdx = 0;
+
+    function updateDictUI() {
+      document.getElementById('dictIndex').textContent = dictIdx + 1;
+      document.getElementById('dictTotal').textContent = dictItems.length;
+      document.getElementById('dictCategory').textContent = dictItems[dictIdx].cat;
+      document.getElementById('dictInput').value = '';
+      document.getElementById('dictFeedback').textContent = '';
+    }
+
+    function playDictation(rate) {
+      speakText(dictItems[dictIdx].word, rate);
+    }
+
+    function checkDictation() {
+      const val = document.getElementById('dictInput').value.trim().toLowerCase();
+      const target = dictItems[dictIdx].word.toLowerCase();
+      const fb = document.getElementById('dictFeedback');
+      if (val === target) {
+        fb.textContent = '✅ Spot on! Perfect spelling.';
+        fb.className = 'text-sm font-semibold text-emerald-600';
+      } else {
+        fb.textContent = `❌ Close! Correct spelling: "${dictItems[dictIdx].word}"`;
+        fb.className = 'text-sm font-semibold text-rose-600';
+      }
+    }
+
+    function revealDictationHint() {
+      const w = dictItems[dictIdx].word;
+      document.getElementById('dictFeedback').textContent = `💡 Starts with "${w.slice(0, 2)}..." (${w.length} characters)`;
+      document.getElementById('dictFeedback').className = 'text-sm font-semibold text-amber-700';
+    }
+
+    function nextDictation(delta) {
+      dictIdx = (dictIdx + delta + dictItems.length) % dictItems.length;
+      updateDictUI();
+    }
+
+    function checkP3Blanks() {
+      const blanks = document.querySelectorAll('.p3-blank');
+      let score = 0;
+      blanks.forEach(b => {
+        if (b.value.trim().toLowerCase() === b.dataset.ans.toLowerCase()) {
+          score++;
+          b.classList.add('border-emerald-600', 'text-emerald-700');
+          b.classList.remove('border-rose-500', 'text-rose-700');
+        } else {
+          b.classList.add('border-rose-500', 'text-rose-700');
+        }
+      });
+      document.getElementById('p3BlanksResult').textContent = `Score: ${score} / ${blanks.length}`;
+    }
+
+    // ---------------------------------------------------------
+    // 8. PAPER 4: SPEAKING SIMULATOR & TIMER
+    // ---------------------------------------------------------
+    const speakingTopics = [
+      {
+        key: 'A', label: 'A. Feeding Communities',
+        prompt: 'Your school is planning to partner with a local food bank to tackle food insecurity in your district. Discuss how to make this grassroots initiative successful.',
+        points: ['How to collect surplus food safely (especially perishable goods)', 'Ways to reduce the stigma of visiting a food bank', 'How to ensure sustainable relief for vulnerable groups'],
+        vocab: ['food insecurity', 'surplus food', 'food bank', 'alleviate hunger', 'stigma', 'vulnerable groups', 'sustainable relief']
+      },
+      {
+        key: 'B', label: 'B. Homeschooling',
+        prompt: 'More families are considering homeschooling or hybrid schooling. Discuss whether homeschooling offers a better holistic development than traditional schools.',
+        points: ['Benefits of a tailored curriculum and one-on-one instruction', 'Concerns about socialization and peer pressure', 'Academic rigour and parental commitment'],
+        vocab: ['tailored curriculum', 'self-directed learning', 'socialization', 'academic rigour', 'holistic development', 'peer pressure', 'hybrid schooling']
+      },
+      {
+        key: 'C', label: 'C. Handwriting',
+        prompt: 'With heavy digital reliance in classrooms, some argue that handwriting is becoming obsolete. Discuss whether schools should keep teaching cursive writing.',
+        points: ['Links to cognitive development and memory retention', 'Note-taking efficiency vs. tactile experience', 'Cultural heritage and personal touch'],
+        vocab: ['cognitive development', 'fine motor skills', 'memory retention', 'digital reliance', 'obsolete', 'muscle memory', 'cultural heritage']
+      },
+      {
+        key: 'D', label: 'D. Urban Farming',
+        prompt: 'Your school wants to turn its rooftop into an urban farm. Discuss the advantages and challenges of this project in Hong Kong.',
+        points: ['Reducing food miles and the urban heat island effect', 'Dealing with land scarcity and start-up costs', 'Community cohesion and therapeutic benefits'],
+        vocab: ['rooftop garden', 'hydroponics', 'vertical farming', 'carbon footprint', 'food miles', 'land scarcity', 'community cohesion']
+      },
+      {
+        key: 'E', label: 'E. Earning Money Online',
+        prompt: 'Many teenagers now try freelancing or content creation online. Discuss whether schools should encourage students to earn money on the Internet.',
+        points: ['Developing entrepreneurial spirit and financial literacy', 'Risks such as scams, cybersecurity, and academic distraction', 'Importance of time management'],
+        vocab: ['freelancing', 'digital literacy', 'entrepreneurial spirit', 'financial literacy', 'content creation', 'scam awareness', 'academic distraction']
+      }
+    ];
+
+    function renderSpeakingTopics(activeKey = 'A') {
+      const btnBox = document.getElementById('speakingTopicButtons');
+      btnBox.innerHTML = speakingTopics.map(t => `
+        <button onclick="renderSpeakingTopics('${t.key}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${t.key === activeKey ? 'bg-rose-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${t.label}</button>
+      `).join('');
+
+      const t = speakingTopics.find(x => x.key === activeKey);
+      document.getElementById('spPromptLabel').textContent = `Topic ${t.key} • HKDSE Group Interaction`;
+      document.getElementById('spPromptText').textContent = t.prompt;
+      document.getElementById('spPromptPoints').innerHTML = t.points.map(p => `<li>${p}</li>`).join('');
+      document.getElementById('spVocabChips').innerHTML = t.vocab.map(v => `<span class="px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-rose-900 text-xs font-semibold">${v}</span>`).join('');
+    }
+
+    let timerDuration = 60;
+    let timerRemaining = 60;
+    let timerInterval = null;
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function setTimer(sec, label) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerDuration = sec;
+      timerRemaining = sec;
+      document.getElementById('timerModeLabel').textContent = label;
+      document.getElementById('timerDisplay').textContent = formatTime(sec);
+      document.getElementById('timerToggleBtn').textContent = 'Start';
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timerToggleBtn');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = 'Resume';
+      } else {
+        btn.textContent = 'Pause';
+        timerInterval = setInterval(() => {
+          if (timerRemaining > 0) {
+            timerRemaining--;
+            document.getElementById('timerDisplay').textContent = formatTime(timerRemaining);
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = 'Start';
+            showToast('Time is up! Great practice!', '⏰');
+            speakText('Time is up.', 1.0);
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      setTimer(timerDuration, document.getElementById('timerModeLabel').textContent);
+    }
+
+    // ---------------------------------------------------------
+    // 9. RESET PROGRESS MODAL
+    // ---------------------------------------------------------
+    document.getElementById('btnResetProgress').addEventListener('click', () => {
+      document.getElementById('confirmModal').classList.remove('hidden');
+    });
+    document.getElementById('cancelResetBtn').addEventListener('click', () => {
+      document.getElementById('confirmModal').classList.add('hidden');
+    });
+    document.getElementById('confirmResetBtn').addEventListener('click', () => {
+      masteredIds.clear();
+      localStorage.removeItem('hkdse_mastered');
+      localStorage.removeItem('hkdse_draft_partA');
+      localStorage.removeItem('hkdse_draft_partB');
+      updateGlobalProgress();
+      document.getElementById('confirmModal').classList.add('hidden');
+      showToast('All progress cleared.', '🔄');
+      if (vocabData[document.querySelector('.nav-tab.text-indigo-600')?.dataset.tab]) {
+        renderRevisionModule(document.querySelector('.nav-tab.text-indigo-600').dataset.tab);
+      }
+    });
+
+    // ---------------------------------------------------------
+    // 10. INITIALISE APP
+    // ---------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      updateGlobalProgress();
+      renderP1Passage(0);
+      selectWritingTask('partA');
+      updateDictUI();
+      renderSpeakingTopics('A');
+    });
+  </script>
+</body>
+</html>
